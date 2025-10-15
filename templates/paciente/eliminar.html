@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Paciente - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-trash text-danger"></i>
+                Eliminar Paciente
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'paciente_lista' %}">Pacientes</a></li>
+                    <li class="breadcrumb-item active">Eliminar</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Confirmar Eliminación
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Atención:</strong> Esta acción eliminará el paciente y todas sus consultas asociadas. Esta acción no se puede deshacer.
+                    </div>
+
+                    <h5>¿Está seguro que desea eliminar este paciente?</h5>
+                    
+                    <div class="card bg-light mt-3">
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-3">RUT:</dt>
+                                <dd class="col-sm-9">
+                                    <span class="badge bg-info">{{ paciente.rut }}</span>
+                                </dd>
+
+                                <dt class="col-sm-3">Nombre:</dt>
+                                <dd class="col-sm-9">
+                                    <strong>{{ paciente.nombre_completo }}</strong>
+                                </dd>
+
+                                <dt class="col-sm-3">Género:</dt>
+                                <dd class="col-sm-9">{{ paciente.get_genero_display }}</dd>
+
+                                <dt class="col-sm-3">Tipo Sangre:</dt>
+                                <dd class="col-sm-9">
+                                    {% if paciente.tipo_sangre %}
+                                        <span class="badge bg-danger">{{ paciente.tipo_sangre }}</span>
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                </dd>
+
+                                <dt class="col-sm-3">Teléfono:</dt>
+                                <dd class="col-sm-9">{{ paciente.telefono }}</dd>
+
+                                <dt class="col-sm-3">Email:</dt>
+                                <dd class="col-sm-9">{{ paciente.email|default:"No registrado" }}</dd>
+
+                                <dt class="col-sm-3">Ciudad:</dt>
+                                <dd class="col-sm-9">{{ paciente.ciudad }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'paciente_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

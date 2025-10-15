@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">
+                <i class="bi bi-hospital text-primary"></i>
+                Bienvenido al Sistema de Gestión Clínica
+            </h1>
+            <p class="lead text-muted">Salud Vital Ltda. - Sistema integral de administración</p>
+            <hr>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase">Pacientes</h6>
+                            <h2 class="mb-0">{{ total_pacientes }}</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-people fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-primary border-top border-light">
+                    <a href="{% url 'paciente_lista' %}" class="text-white text-decoration-none small">
+                        Ver todos <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase">Médicos</h6>
+                            <h2 class="mb-0">{{ total_medicos }}</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-person-badge fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-success border-top border-light">
+                    <a href="{% url 'medico_lista' %}" class="text-white text-decoration-none small">
+                        Ver todos <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase">Especialidades</h6>
+                            <h2 class="mb-0">{{ total_especialidades }}</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-star fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-warning border-top border-light">
+                    <a href="{% url 'especialidad_lista' %}" class="text-white text-decoration-none small">
+                        Ver todas <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-info">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-title text-uppercase">Consultas</h6>
+                            <h2 class="mb-0">{{ total_consultas }}</h2>
+                        </div>
+                        <div>
+                            <i class="bi bi-clipboard2-pulse fs-1"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-info border-top border-light">
+                    <a href="{% url 'consulta_lista' %}" class="text-white text-decoration-none small">
+                        Ver todas <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3><i class="bi bi-lightning-fill text-warning"></i> Accesos Rápidos</h3>
+            <hr>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-person-plus-fill text-primary"></i> Nuevo Paciente
+                    </h5>
+                    <p class="card-text">Registrar un nuevo paciente en el sistema.</p>
+                    <a href="{% url 'paciente_crear' %}" class="btn btn-primary btn-custom">
+                        <i class="bi bi-plus-circle"></i> Registrar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-calendar-plus text-success"></i> Nueva Consulta
+                    </h5>
+                    <p class="card-text">Agendar una nueva consulta médica.</p>
+                    <a href="{% url 'consulta_crear' %}" class="btn btn-success btn-custom">
+                        <i class="bi bi-plus-circle"></i> Agendar
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-prescription2 text-info"></i> Nueva Receta
+                    </h5>
+                    <p class="card-text">Crear una nueva receta médica.</p>
+                    <a href="{% url 'receta_crear' %}" class="btn btn-info btn-custom text-white">
+                        <i class="bi bi-plus-circle"></i> Crear
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información del sistema -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-info-circle-fill text-primary"></i> Información del Sistema
+                    </h5>
+                    <p class="card-text">
+                        Este sistema permite la gestión integral de la Clínica Salud Vital Ltda., 
+                        incluyendo administración de pacientes, médicos, consultas, tratamientos y medicamentos.
+                    </p>
+                    <div class="row mt-3">
+                        <div class="col-md-4">
+                            <p><strong><i class="bi bi-check-circle text-success"></i> Características:</strong></p>
+                            <ul>
+                                <li>CRUD completo para todas las entidades</li>
+                                <li>Filtros y búsquedas avanzadas</li>
+                                <li>API REST con Django REST Framework</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong><i class="bi bi-gear text-primary"></i> Tecnologías:</strong></p>
+                            <ul>
+                                <li>Python + Django</li>
+                                <li>PostgreSQL</li>
+                                <li>Bootstrap 5</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <p><strong><i class="bi bi-link-45deg text-info"></i> Enlaces:</strong></p>
+                            <ul>
+                                <li><a href="/api/" target="_blank">API Endpoints</a></li>
+                                <li><a href="/swagger/" target="_blank">Documentación API</a></li>
+                                <li><a href="/admin/" target="_blank">Panel Admin</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

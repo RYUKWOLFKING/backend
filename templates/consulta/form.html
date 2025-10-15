@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if form.instance.id %}Editar{% else %}Crear{% endif %} Consulta - Clínica Salud Vital
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-{% if form.instance.id %}calendar-check{% else %}plus-circle{% endif %} text-primary"></i>
+                {% if form.instance.id %}Editar{% else %}Crear{% endif %} Consulta
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'consulta_lista' %}">Consultas</a></li>
+                    <li class="breadcrumb-item active">{% if form.instance.id %}Editar{% else %}Crear{% endif %}</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clipboard2-pulse"></i>
+                        Información de la Consulta
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        {% if form.errors %}
+                        <div class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Por favor, corrige los errores below.
+                        </div>
+                        {% endif %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.paciente.id_for_label }}" class="form-label">
+                                    <strong>Paciente *</strong>
+                                </label>
+                                {{ form.paciente }}
+                                {% if form.paciente.errors %}
+                                <div class="text-danger small">
+                                    {{ form.paciente.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.medico.id_for_label }}" class="form-label">
+                                    <strong>Médico *</strong>
+                                </label>
+                                {{ form.medico }}
+                                {% if form.medico.errors %}
+                                <div class="text-danger small">
+                                    {{ form.medico.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.fecha_consulta.id_for_label }}" class="form-label">
+                                    <strong>Fecha Consulta *</strong>
+                                </label>
+                                {{ form.fecha_consulta }}
+                                {% if form.fecha_consulta.errors %}
+                                <div class="text-danger small">
+                                    {{ form.fecha_consulta.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="{{ form.motivo.id_for_label }}" class="form-label">
+                                    <strong>Motivo</strong>
+                                </label>
+                                {{ form.motivo }}
+                                {% if form.motivo.errors %}
+                                <div class="text-danger small">
+                                    {{ form.motivo.errors }}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.diagnostico.id_for_label }}" class="form-label">
+                                <strong>Diagnóstico</strong>
+                            </label>
+                            {{ form.diagnostico }}
+                            {% if form.diagnostico.errors %}
+                            <div class="text-danger small">
+                                {{ form.diagnostico.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.tratamiento.id_for_label }}" class="form-label">
+                                <strong>Tratamiento</strong>
+                            </label>
+                            {{ form.tratamiento }}
+                            {% if form.tratamiento.errors %}
+                            <div class="text-danger small">
+                                {{ form.tratamiento.errors }}
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                {{ form.realizada }}
+                                <label class="form-check-label" for="{{ form.realizada.id_for_label }}">
+                                    <strong>Consulta Realizada</strong>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="{% url 'consulta_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-check-circle"></i> 
+                                {% if form.instance.id %}Actualizar{% else %}Crear{% endif %} Consulta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-control, .form-select {
+    border-radius: 0.375rem;
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+</style>
+{% endblock %}

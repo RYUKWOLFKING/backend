@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if medico %}Editar{% else %}Nuevo{% endif %} Médico - Clínica Salud Vital
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-person-badge text-success"></i>
+                {% if medico %}Editar{% else %}Nuevo{% endif %} Médico
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'medico_lista' %}">Médicos</a></li>
+                    <li class="breadcrumb-item active">
+                        {% if medico %}Editar{% else %}Nuevo{% endif %}
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3"><i class="bi bi-person-circle"></i> Información Personal</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_rut" class="form-label">RUT *</label>
+                                {% if form %}{{ form.rut }}{% else %}
+                                <input type="text" class="form-control" id="rut" name="rut" value="{{ medico.rut|default:'' }}" required maxlength="12" placeholder="12345678-9">
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                    <label for="id_registro_medico" class="form-label">Registro Médico *</label>
+                    {% if form %}{{ form.registro_medico }}{% else %}
+                    <input type="text" class="form-control" id="registro_medico" name="registro_medico" value="{{ medico.registro_medico|default:'' }}" required maxlength="20" placeholder="MED-2025-001">
+                    {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                    <label for="id_nombres" class="form-label">Nombres *</label>
+                    {% if form %}{{ form.nombres }}{% else %}
+                    <input type="text" class="form-control" id="nombres" name="nombres" value="{{ medico.nombres|default:'' }}" required maxlength="100" placeholder="Carlos Eduardo">
+                    {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                    <label for="id_apellidos" class="form-label">Apellidos *</label>
+                    {% if form %}{{ form.apellidos }}{% else %}
+                    <input type="text" class="form-control" id="apellidos" name="apellidos" value="{{ medico.apellidos|default:'' }}" required maxlength="100" placeholder="Ramírez Bustamante">
+                    {% endif %}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="mb-3"><i class="bi bi-star"></i> Información Profesional</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_especialidad" class="form-label">Especialidad *</label>
+                                {% if form %}
+                                    {{ form.especialidad }}
+                                {% else %}
+                                    <select class="form-select" id="especialidad" name="especialidad" required>
+                                        <option value="">Seleccionar...</option>
+                                        {% for esp in especialidades %}
+                                            <option value="{{ esp.id }}" {% if medico and medico.especialidad.id == esp.id %}selected{% endif %}>{{ esp.nombre }}</option>
+                                        {% endfor %}
+                                    </select>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_estado" class="form-label">Estado *</label>
+                                {% if form %}{{ form.estado }}{% else %}
+                                <select class="form-select" id="estado" name="estado" required>
+                                    <option value="ACT" {% if medico.estado == 'ACT' %}selected{% endif %}>Activo</option>
+                                    <option value="LIC" {% if medico.estado == 'LIC' %}selected{% endif %}>Con Licencia</option>
+                                    <option value="VAC" {% if medico.estado == 'VAC' %}selected{% endif %}>De Vacaciones</option>
+                                    <option value="RET" {% if medico.estado == 'RET' %}selected{% endif %}>Retirado</option>
+                                </select>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                            <div class="mb-3">
+                                <label for="id_fecha_ingreso" class="form-label">Fecha de Ingreso *</label>
+                                {% if form %}{{ form.fecha_ingreso }}{% else %}
+                                <input type="date" class="form-control" id="fecha_ingreso" name="fecha_ingreso" value="{{ medico.fecha_ingreso|date:'Y-m-d'|default:'' }}" required>
+                                {% endif %}
+                            </div>
+
+                        <hr class="my-4">
+
+                        <h5 class="mb-3"><i class="bi bi-telephone"></i> Información de Contacto</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                    <label for="id_telefono" class="form-label">Teléfono *</label>
+                    {% if form %}{{ form.telefono }}{% else %}
+                    <input type="tel" class="form-control" id="telefono" name="telefono" value="{{ medico.telefono|default:'' }}" required maxlength="15" placeholder="+56912345678">
+                    {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                    <label for="id_email" class="form-label">Email *</label>
+                    {% if form %}{{ form.email }}{% else %}
+                    <input type="email" class="form-control" id="email" name="email" value="{{ medico.email|default:'' }}" required placeholder="doctor@saludvital.cl">
+                    {% endif %}
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'medico_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                <i class="bi bi-save"></i> 
+                                {% if medico %}Actualizar{% else %}Guardar{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

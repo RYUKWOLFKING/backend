@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Médico - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-person-badge text-primary"></i>
+                Detalle del Médico
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'medico_lista' %}">Médicos</a></li>
+                    <li class="breadcrumb-item active">Detalle</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Información del Médico</h5>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">Nombre</dt>
+                        <dd class="col-sm-8">Dr(a). {{ medico.nombres }} {{ medico.apellidos }}</dd>
+
+                        <dt class="col-sm-4">Registro</dt>
+                        <dd class="col-sm-8">{{ medico.registro_medico }}</dd>
+
+                        <dt class="col-sm-4">Especialidad</dt>
+                        <dd class="col-sm-8">{{ medico.especialidad.nombre }}</dd>
+
+                        <dt class="col-sm-4">Email</dt>
+                        <dd class="col-sm-8">{{ medico.email }}</dd>
+
+                        <dt class="col-sm-4">Teléfono</dt>
+                        <dd class="col-sm-8">{{ medico.telefono }}</dd>
+
+                        <dt class="col-sm-4">Estado</dt>
+                        <dd class="col-sm-8">{{ medico.get_estado_display }}</dd>
+
+                        <dt class="col-sm-4">Fecha Ingreso</dt>
+                        <dd class="col-sm-8">{{ medico.fecha_ingreso }}</dd>
+                    </dl>
+
+                    <hr>
+
+                    <h6>Últimas consultas</h6>
+                    {% if consultas %}
+                        <ul class="list-group">
+                        {% for c in consultas %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ c.paciente.nombre_completo }}</strong>
+                                    <div class="small text-muted">{{ c.fecha_consulta }}</div>
+                                </div>
+                                <a href="{% url 'consulta_detalle' c.id %}" class="btn btn-sm btn-outline-primary">Ver</a>
+                            </li>
+                        {% endfor %}
+                        </ul>
+                    {% else %}
+                        <p class="text-muted">No hay consultas registradas para este médico.</p>
+                    {% endif %}
+
+                    <div class="mt-4 d-flex justify-content-between">
+                        <a href="{% url 'medico_lista' %}" class="btn btn-secondary">Volver</a>
+                        <div>
+                            <a href="{% url 'medico_editar' medico.id %}" class="btn btn-primary">Editar</a>
+                            <a href="{% url 'medico_eliminar' medico.id %}" class="btn btn-danger">Eliminar</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

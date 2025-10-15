@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Receta - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-trash text-danger"></i>
+                Eliminar Receta
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'receta_lista' %}">Recetas</a></li>
+                    <li class="breadcrumb-item active">Eliminar</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Confirmar Eliminación
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Atención:</strong> Esta acción no se puede deshacer. 
+                        Se eliminará la receta y todos sus detalles asociados.
+                    </div>
+
+                    <h5>¿Está seguro que desea eliminar esta receta?</h5>
+                    
+                    <div class="card bg-light mt-3">
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-3">Fecha Emisión:</dt>
+                                <dd class="col-sm-9">
+                                    <strong>{{ receta.fecha_emision|date:"d/m/Y" }}</strong>
+                                </dd>
+
+                                <dt class="col-sm-3">Paciente:</dt>
+                                <dd class="col-sm-9">
+                                    <strong>{{ receta.consulta.paciente.nombre }} {{ receta.consulta.paciente.apellido }}</strong>
+                                </dd>
+
+                                <dt class="col-sm-3">Médico:</dt>
+                                <dd class="col-sm-9">
+                                    Dr. {{ receta.consulta.medico.nombre }} {{ receta.consulta.medico.apellido }}
+                                </dd>
+
+                                <dt class="col-sm-3">Medicamentos:</dt>
+                                <dd class="col-sm-9">
+                                    {% for detalle in receta.detalles.all %}
+                                        <span class="badge bg-info">{{ detalle.medicamento.nombre }}</span>
+                                    {% empty %}
+                                        <span class="text-muted">Sin medicamentos</span>
+                                    {% endfor %}
+                                </dd>
+
+                                <dt class="col-sm-3">Instrucciones:</dt>
+                                <dd class="col-sm-9">
+                                    {{ receta.instrucciones|default:"Sin instrucciones"|truncatewords:20 }}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'receta_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

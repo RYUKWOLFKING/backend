@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Detalle de Especialidad - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>Especialidad: {{ especialidad.nombre }}</h2>
+            <p>{{ especialidad.descripcion }}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Médicos asociados ({{ medicos.count }})</div>
+                <div class="card-body">
+                    {% if medicos %}
+                        <ul class="list-group">
+                            {% for m in medicos %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                {{ m.nombre_completo }}
+                                <a href="{% url 'medico_detalle' m.id %}" class="btn btn-sm btn-link">Ver</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        <div class="alert alert-info">No hay médicos asociados a esta especialidad.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">Reasignar médicos</div>
+                <div class="card-body">
+                    <p>Si deseas eliminar esta especialidad, puedes reasignar todos sus médicos a otra especialidad existente.</p>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="nueva_especialidad" class="form-label">Selecciona especialidad destino</label>
+                            <select id="nueva_especialidad" name="nueva_especialidad" class="form-select">
+                                <option value="">-- Seleccionar --</option>
+                                {% for e in EspecialidadesDisponibles %}
+                                    {% if e.id != especialidad.id %}
+                                    <option value="{{ e.id }}">{{ e.nombre }}</option>
+                                    {% endif %}
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning">Reasignar todos los médicos</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

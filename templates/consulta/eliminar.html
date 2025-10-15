@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Consulta - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-trash text-danger"></i>
+                Eliminar Consulta
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'consulta_lista' %}">Consultas</a></li>
+                    <li class="breadcrumb-item active">Eliminar</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        Confirmar Eliminación
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Atención:</strong> Esta acción no se puede deshacer. 
+                        Si hay recetas asociadas a esta consulta, no podrá eliminarse.
+                    </div>
+
+                    <h5>¿Está seguro que desea eliminar esta consulta?</h5>
+                    
+                    <div class="card bg-light mt-3">
+                        <div class="card-body">
+                            <dl class="row mb-0">
+                                <dt class="col-sm-3">Fecha:</dt>
+                                <dd class="col-sm-9">
+                                    <strong>{{ consulta.fecha_consulta|date:"d/m/Y H:i" }}</strong>
+                                </dd>
+
+                                <dt class="col-sm-3">Paciente:</dt>
+                                <dd class="col-sm-9">
+                                    <strong>{{ consulta.paciente.nombre }} {{ consulta.paciente.apellido }}</strong>
+                                    <br><small class="text-muted">RUT: {{ consulta.paciente.rut }}</small>
+                                </dd>
+
+                                <dt class="col-sm-3">Médico:</dt>
+                                <dd class="col-sm-9">
+                                    Dr. {{ consulta.medico.nombre }} {{ consulta.medico.apellido }}
+                                    <br><small class="text-muted">Especialidad: {{ consulta.medico.especialidad.nombre }}</small>
+                                </dd>
+
+                                <dt class="col-sm-3">Motivo:</dt>
+                                <dd class="col-sm-9">
+                                    {{ consulta.motivo|default:"No especificado" }}
+                                </dd>
+
+                                <dt class="col-sm-3">Diagnóstico:</dt>
+                                <dd class="col-sm-9">
+                                    {{ consulta.diagnostico|default:"No especificado" }}
+                                </dd>
+
+                                <dt class="col-sm-3">Estado:</dt>
+                                <dd class="col-sm-9">
+                                    {% if consulta.realizada %}
+                                        <span class="badge bg-success">Realizada</span>
+                                    {% else %}
+                                        <span class="badge bg-warning">Pendiente</span>
+                                    {% endif %}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'consulta_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Sí, Eliminar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

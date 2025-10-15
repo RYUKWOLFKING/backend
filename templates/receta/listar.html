@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Recetas - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-prescription text-primary"></i>
+                Lista de Recetas
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item active">Recetas</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{% url 'receta_crear' %}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nueva Receta
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-file-medical"></i>
+                        Recetas Registradas
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recetas %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Paciente</th>
+                                    <th>Médico</th>
+                                    <th>Medicamentos</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for receta in recetas %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ receta.fecha_emision|date:"d/m/Y" }}</strong>
+                                    </td>
+                                    <td>{{ receta.consulta.paciente.nombre }} {{ receta.consulta.paciente.apellido }}</td>
+                                    <td>Dr. {{ receta.consulta.medico.nombre }} {{ receta.consulta.medico.apellido }}</td>
+                                    <td>
+                                        {% for detalle in receta.detalles.all %}
+                                            <span class="badge bg-info">{{ detalle.medicamento.nombre }}</span>
+                                        {% empty %}
+                                            <span class="text-muted">Sin medicamentos</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'receta_editar' receta.id %}" class="btn btn-warning">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="{% url 'receta_eliminar' receta.id %}" class="btn btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle"></i>
+                        No hay recetas registradas.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

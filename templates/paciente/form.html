@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if paciente %}Editar{% else %}Nuevo{% endif %} Paciente - Clínica Salud Vital
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-people text-primary"></i>
+                {% if paciente %}Editar{% else %}Nuevo{% endif %} Paciente
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item"><a href="{% url 'paciente_lista' %}">Pacientes</a></li>
+                    <li class="breadcrumb-item active">
+                        {% if paciente %}Editar{% else %}Nuevo{% endif %}
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3"><i class="bi bi-person-badge"></i> Información Personal</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_rut" class="form-label">RUT *</label>
+                                {% if form %}{{ form.rut }}{% else %}
+                                <input type="text" class="form-control" id="rut" name="rut" value="{{ paciente.rut|default:'' }}" required maxlength="12" placeholder="12345678-9">
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_fecha_nacimiento" class="form-label">Fecha de Nacimiento *</label>
+                                {% if form %}{{ form.fecha_nacimiento }}{% else %}
+                                <input type="date" class="form-control" id="fecha_nacimiento" name="fecha_nacimiento" value="{{ paciente.fecha_nacimiento|date:'Y-m-d'|default:'' }}" required>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_nombres" class="form-label">Nombres *</label>
+                                {% if form %}{{ form.nombres }}{% else %}
+                                <input type="text" class="form-control" id="nombres" name="nombres" value="{{ paciente.nombres|default:'' }}" required maxlength="100" placeholder="Juan Carlos">
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_apellidos" class="form-label">Apellidos *</label>
+                                {% if form %}{{ form.apellidos }}{% else %}
+                                <input type="text" class="form-control" id="apellidos" name="apellidos" value="{{ paciente.apellidos|default:'' }}" required maxlength="100" placeholder="González Pérez">
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="id_genero" class="form-label">Género *</label>
+                                {% if form %}{{ form.genero }}{% else %}
+                                <select class="form-select" id="genero" name="genero" required>
+                                    <option value="">Seleccionar...</option>
+                                    <option value="M" {% if paciente.genero == 'M' %}selected{% endif %}>Masculino</option>
+                                    <option value="F" {% if paciente.genero == 'F' %}selected{% endif %}>Femenino</option>
+                                    <option value="O" {% if paciente.genero == 'O' %}selected{% endif %}>Otro</option>
+                                </select>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="id_tipo_sangre" class="form-label">Tipo de Sangre</label>
+                                {% if form %}{{ form.tipo_sangre }}{% else %}
+                                <select class="form-select" id="tipo_sangre" name="tipo_sangre">
+                                    <option value="">Seleccionar...</option>
+                                    <option value="A+" {% if paciente.tipo_sangre == 'A+' %}selected{% endif %}>A+</option>
+                                    <option value="A-" {% if paciente.tipo_sangre == 'A-' %}selected{% endif %}>A-</option>
+                                    <option value="B+" {% if paciente.tipo_sangre == 'B+' %}selected{% endif %}>B+</option>
+                                    <option value="B-" {% if paciente.tipo_sangre == 'B-' %}selected{% endif %}>B-</option>
+                                    <option value="AB+" {% if paciente.tipo_sangre == 'AB+' %}selected{% endif %}>AB+</option>
+                                    <option value="AB-" {% if paciente.tipo_sangre == 'AB-' %}selected{% endif %}>AB-</option>
+                                    <option value="O+" {% if paciente.tipo_sangre == 'O+' %}selected{% endif %}>O+</option>
+                                    <option value="O-" {% if paciente.tipo_sangre == 'O-' %}selected{% endif %}>O-</option>
+                                </select>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+                        
+                        <h5 class="mb-3"><i class="bi bi-telephone"></i> Información de Contacto</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="telefono" class="form-label">Teléfono *</label>
+                                <input type="tel" 
+                                       class="form-control" 
+                                       id="telefono" 
+                                       name="telefono" 
+                                       value="{{ paciente.telefono|default:'' }}"
+                                       required 
+                                       maxlength="15"
+                                       placeholder="+56912345678">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" 
+                                       class="form-control" 
+                                       id="email" 
+                                       name="email" 
+                                       value="{{ paciente.email|default:'' }}"
+                                       placeholder="correo@ejemplo.com">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="direccion" class="form-label">Dirección *</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="direccion" 
+                                       name="direccion" 
+                                       value="{{ paciente.direccion|default:'' }}"
+                                       required
+                                       placeholder="Calle Principal 123">
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label for="ciudad" class="form-label">Ciudad *</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       id="ciudad" 
+                                       name="ciudad" 
+                                       value="{{ paciente.ciudad|default:'' }}"
+                                       required 
+                                       maxlength="100"
+                                       placeholder="Santiago">
+                            </div>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" 
+                                   class="form-check-input" 
+                                   id="activo" 
+                                   name="activo"
+                                   {% if not paciente or paciente.activo %}checked{% endif %}>
+                            <label class="form-check-label" for="activo">
+                                Paciente activo
+                            </label>
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'paciente_lista' %}" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancelar
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-save"></i> 
+                                {% if paciente %}Actualizar{% else %}Guardar{% endif %}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

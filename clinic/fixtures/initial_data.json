@@ -1,0 +1,27 @@
+[
+  {
+    "model": "clinic.especialidad",
+    "pk": 1,
+    "fields": {"nombre": "Medicina General", "descripcion": "Atención primaria"}
+  },
+  {
+    "model": "clinic.medico",
+    "pk": 1,
+    "fields": {"nombre": "Dr. Juan Perez", "especialidad": 1, "telefono": "912345678", "correo": "juan@salud.cl"}
+  },
+  {
+    "model": "clinic.seguro",
+    "pk": 1,
+    "fields": {"nombre": "Isapre Salud", "empresa": "Isapre SA"}
+  },
+  {
+    "model": "clinic.paciente",
+    "pk": 1,
+    "fields": {"rut": "12.345.678-9", "nombre": "Ana Gomez", "fecha_nacimiento": "1990-05-12", "genero": "F", "telefono": "987654321", "direccion": "Av. Principal 123", "seguro": 1}
+  },
+  {
+    "model": "clinic.consultamedica",
+    "pk": 1,
+    "fields": {"paciente": 1, "medico": 1, "fecha": "2025-10-01T10:00:00Z", "motivo": "Dolor de cabeza", "estado": "R"}
+  }
+]

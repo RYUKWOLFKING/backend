@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Tratamientos - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2>
+                <i class="bi bi-heart-pulse text-primary"></i>
+                Lista de Tratamientos
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'home' %}">Inicio</a></li>
+                    <li class="breadcrumb-item active">Tratamientos</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <a href="{% url 'tratamiento_crear' %}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nuevo Tratamiento
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-prescription2"></i>
+                        Tratamientos Registrados
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if tratamientos %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Descripción</th>
+                                    <th>Duración</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for tratamiento in tratamientos %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ tratamiento.nombre }}</strong>
+                                    </td>
+                                    <td>{{ tratamiento.descripcion|default:"Sin descripción"|truncatewords:10 }}</td>
+                                        <td>
+                                            {# Mostrar etiqueta legible de duración (si existe mapping en choices) y los días #}
+                                            {% if tratamiento.get_duracion_display %}
+                                                {{ tratamiento.get_duracion_display }}
+                                            {% else %}
+                                                {{ tratamiento.duracion }}
+                                            {% endif %}
+                                            {% if tratamiento.dias_tratamiento %}
+                                                - {{ tratamiento.dias_tratamiento }} días
+                                            {% endif %}
+                                    <td>
+                                        {% if tratamiento.activo %}
+                                            <span class="badge bg-success">Activo</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Inactivo</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'tratamiento_editar' tratamiento.id %}" class="btn btn-warning">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                            <a href="{% url 'tratamiento_eliminar' tratamiento.id %}" class="btn btn-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-info text-center">
+                        <i class="bi bi-info-circle"></i>
+                        No hay tratamientos registrados.
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

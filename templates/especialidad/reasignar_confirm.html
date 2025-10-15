@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Confirmar reasignación - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <h3>Confirmar reasignación de médicos</h3>
+            <p>Vas a reasignar <strong>{{ medicos_list|length }}</strong> médicos de la especialidad <strong>{{ especialidad.nombre }}</strong> a <strong>{{ nueva.nombre }}</strong>.</p>
+
+            <ul class="list-group mb-3">
+                {% for m in medicos_list %}
+                <li class="list-group-item">{{ m.nombre_completo }} ({{ m.registro_medico }})</li>
+                {% endfor %}
+            </ul>
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="nueva_especialidad" value="{{ nueva.id }}">
+                <input type="hidden" name="confirm" value="1">
+                <a href="{% url 'especialidad_detalle' especialidad.id %}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Confirmar reasignación</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

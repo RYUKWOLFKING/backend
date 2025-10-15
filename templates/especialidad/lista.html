@@ -1,0 +1,78 @@
+<!-- Template para listar/ver especialidades médicas -->
+{% extends 'base.html' %}
+
+{% block title %}Especialidades - Clínica Salud Vital{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-star text-warning"></i> Especialidades Médicas</h2>
+            <p class="text-muted">Gestión de especialidades disponibles en la clínica</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{% url 'especialidad_crear' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nueva Especialidad
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if especialidades %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Código</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Estado</th>
+                                <th>Fecha Creación</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for especialidad in especialidades %}
+                            <tr>
+                                <td><span class="badge bg-secondary">{{ especialidad.codigo }}</span></td>
+                                <td><strong>{{ especialidad.nombre }}</strong></td>
+                                <td>{{ especialidad.descripcion|truncatewords:10|default:"Sin descripción" }}</td>
+                                <td>
+                                    {% if especialidad.activo %}
+                                        <span class="badge bg-success">Activa</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Inactiva</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ especialidad.fecha_creacion|date:"d/m/Y" }}</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="{% url 'especialidad_editar' especialidad.id %}" 
+                                           class="btn btn-sm btn-outline-primary" 
+                                           title="Editar">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <a href="{% url 'especialidad_eliminar' especialidad.id %}" 
+                                           class="btn btn-sm btn-outline-danger" 
+                                           title="Eliminar">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    No hay especialidades registradas. 
+                    <a href="{% url 'especialidad_crear' %}" class="alert-link">Crear la primera especialidad</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
